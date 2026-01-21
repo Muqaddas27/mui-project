@@ -40,6 +40,7 @@ const RecentPatients = () => {
                                     border: 'none',
                                     padding: '16px 12px',
                                     marginLeft: '28px',
+                              
                                     
                                 }
                             }}>

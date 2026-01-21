@@ -71,19 +71,23 @@ export default function Sidebar() {
       <Box sx={{ overflow: "auto", marginTop: 8, "&:hover": { cursor: "pointer" } }}>
         <List>
             {arr.map((item, index) => (
-              <ListItemButton 
-                key={index} 
+              <ListItemButton
+                key={index}
                 sx={{
                   marginLeft: 2, marginRight: 2, marginTop: 1,
-                  ":hover": {
-                    backgroundColor: "black", 
-                    color: "white", 
+                  cursor: 'default',
+                  '&:hover': {
+                    backgroundColor: item.title === "Overview" ? 'black' : 'inherit',
+                    color: item.title === "Overview" ? 'white' : 'inherit',
+                  },
+                  ...(item.title === "Overview" && {
+                    backgroundColor: 'black',
+                    color: 'white',
                     borderRadius: 2,
-                    "& .MuiListItemIcon-root": {
-                      color: "white"
-
-                    }
-                  }
+                    '& .MuiListItemIcon-root': {
+                      color: 'white',
+                    },
+                  })
                 }}
               >
                 <ListItemIcon sx={{ minWidth: 40 }}>{item.icon}</ListItemIcon>

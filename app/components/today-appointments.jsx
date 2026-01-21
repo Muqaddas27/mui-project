@@ -1,9 +1,27 @@
 "use client";
 
+
+import { useState } from 'react';
 import { Card, CardContent, Box, Typography, Avatar, Button } from '@mui/material';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
+import dayjs from 'dayjs';
 
 export default function TodayAppointments({ todayAppointments }) {
+  // State for the start of the current week (Sunday)
+  const [weekStart, setWeekStart] = useState(() => {
+    const today = dayjs();
+    return today.startOf('week');
+  });
+
+  // Get array of days for the current week
+  const weekDays = Array.from({ length: 7 }, (_, i) => weekStart.add(i, 'day'));
+
+  // Handlers for week navigation
+  const handlePrevWeek = () => setWeekStart(weekStart.subtract(7, 'day'));
+  const handleNextWeek = () => setWeekStart(weekStart.add(7, 'day'));
+
+  const today = dayjs();
+
   return (
     <Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -21,7 +39,6 @@ export default function TodayAppointments({ todayAppointments }) {
                   gap: 2,
                   backgroundColor: index === 0 ? '#e6f3fe' : 'transparent',
                   borderRadius: index === 0 ? 3 : 0,
-                  // Remove left/right padding for first row
                   marginLeft: index === 0 ? '-16px' : 0,
                   marginRight: index === 0 ? '-16px' : 0,
                   paddingLeft: index === 0 ? '16px' : 0,
@@ -43,9 +60,9 @@ export default function TodayAppointments({ todayAppointments }) {
                 <Typography
                   variant="caption"
                   sx={{
-                    color: index === 0 ? '#222' : 'gray',
+                    color: 'gray',
                     minWidth: 'fit-content',
-                    fontWeight: index === 0 ? 'bold' : 'normal',
+                    fontWeight: 'normal',
                   }}
                 >
                   {appointment.time}
@@ -56,27 +73,47 @@ export default function TodayAppointments({ todayAppointments }) {
 
           <Box sx={{ pt: 1.5 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <Typography variant="subtitle1" sx={{ fontWeight: 'bold',  marginLeft: 1.8 }}>03 – 09 May, 2021</Typography>
-              <Box sx={{ display: 'flex', gap: 1,mb: 0.3 }}>
-                <Box sx={{ width: 18, height: 18, borderRadius: 1, backgroundColor: '#1e88e5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Typography variant="subtitle1" sx={{ fontWeight: 'bold', marginLeft: 1.8 }}>
+                {weekDays[0].format('DD MMM')} – {weekDays[6].format('DD MMM, YYYY')}
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 1, mb: 0.3 }}>
+                <Box
+                  sx={{ width: 18, height: 18, borderRadius: 1, backgroundColor: '#1e88e5', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                  onClick={handlePrevWeek}
+                >
                   <ArrowForwardIosIcon sx={{ fontSize: 12, transform: 'rotate(180deg)', color: 'white' }} />
                 </Box>
-                <Box sx={{ width: 18, height: 18, borderRadius: 1, backgroundColor: '#1e88e5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Box
+                  sx={{ width: 18, height: 18, borderRadius: 1, backgroundColor: '#1e88e5', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+                  onClick={handleNextWeek}
+                >
                   <ArrowForwardIosIcon sx={{ fontSize: 12, color: 'white' }} />
                 </Box>
               </Box>
             </Box>
 
             <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 1, textAlign: 'center' }}>
-              {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, idx) => {
-                const date = ['3', '4', '5', '6', '7', '8', '9'][idx];
-                const isHighlighted = day === 'W';
+              {weekDays.map((dateObj, idx) => {
+                const isToday = dateObj.isSame(today, 'day');
                 return (
-                  <Box key={day + idx} sx={{ display: 'flex', justifyContent: 'center' }}>
-                    <Box sx={{ backgroundColor: isHighlighted ? 'white' : 'transparent', borderRadius: isHighlighted ? 2 : 0, boxShadow: isHighlighted ? '0 4px 12px rgba(0,0,0,0.12)' : 'none', py: isHighlighted ? 1.5 : 0, px: isHighlighted ? 1 : 0, width: isHighlighted ? 44 : 'auto', minHeight: 60, marginTop: 1 }}>
-                      <Typography variant="caption" sx={{ color: '#9e9e9e', marginTop: isHighlighted ? 0 : 2, fontWeight: isHighlighted ? 'bold' : 'medium', display: 'block' }}>{day}</Typography>
+                  <Box key={dateObj.format('ddDDMMYYYY')} sx={{ display: 'flex', justifyContent: 'center' }}>
+                    <Box
+                      sx={{
+                        backgroundColor: isToday ? 'white' : 'transparent',
+                        borderRadius: isToday ? 2 : 0,
+                        boxShadow: isToday ? '0 4px 12px rgba(0,0,0,0.12)' : 'none',
+                        py: isToday ? 1.5 : 0,
+                        px: isToday ? 1 : 0,
+                        width: isToday ? 44 : 'auto',
+                        minHeight: 60,
+                        marginTop: 1,
+                      }}
+                    >
+                      <Typography variant="caption" sx={{ color: '#9e9e9e', marginTop: isToday ? 0 : 2, fontWeight: isToday ? 'bold' : 'medium', display: 'block' }}>
+                        {dateObj.format('dd')[0]}
+                      </Typography>
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', mt: 3 }}>
-                        <Typography sx={{ color: '#424242', fontWeight: isHighlighted ? 'bold' : 'medium' }}>{date}</Typography>
+                        <Typography sx={{ color: '#424242', fontWeight: isToday ? 'bold' : 'medium' }}>{dateObj.format('D')}</Typography>
                       </Box>
                     </Box>
                   </Box>

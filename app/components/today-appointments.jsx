@@ -1,22 +1,18 @@
 "use client";
 
-
 import { useState } from 'react';
 import { Card, CardContent, Box, Typography, Avatar, Button } from '@mui/material';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import dayjs from 'dayjs';
 
 export default function TodayAppointments({ todayAppointments }) {
-  // State for the start of the current week (Sunday)
   const [weekStart, setWeekStart] = useState(() => {
     const today = dayjs();
     return today.startOf('week');
   });
 
-  // Get array of days for the current week
   const weekDays = Array.from({ length: 7 }, (_, i) => weekStart.add(i, 'day'));
 
-  // Handlers for week navigation
   const handlePrevWeek = () => setWeekStart(weekStart.subtract(7, 'day'));
   const handleNextWeek = () => setWeekStart(weekStart.add(7, 'day'));
 
@@ -44,7 +40,6 @@ export default function TodayAppointments({ todayAppointments }) {
                   paddingLeft: index === 0 ? '16px' : 0,
                   paddingRight: index === 0 ? '16px' : 0,
                   paddingY: index === 0 ? 1.5 : 0,
-            
 
                 }}
               >
@@ -127,7 +122,7 @@ export default function TodayAppointments({ todayAppointments }) {
             <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>Next Week</Typography>
             <Typography variant="body2" sx={{ color: '#cbd5e1' }}>Upcoming Schedules-2</Typography>
           </Box>
-          <Button variant="contained" sx={{ backgroundColor: '#7a6efe', textTransform: 'none', borderRadius: 2, px: 3, boxShadow: 'none' }}>
+          <Button variant="contained" sx={{ backgroundColor: '#7a6efe', textTransform: 'none', borderRadius: 2, px: 3 }}>
             Open
           </Button>
         </Box>
